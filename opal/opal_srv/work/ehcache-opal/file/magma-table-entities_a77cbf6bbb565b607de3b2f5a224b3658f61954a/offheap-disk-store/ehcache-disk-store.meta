@@ -1,0 +1,4 @@
+#Key and value types
+#Fri Dec 11 11:10:44 UTC 2026
+keyType=java.lang.String
+valueType=java.io.Serializable

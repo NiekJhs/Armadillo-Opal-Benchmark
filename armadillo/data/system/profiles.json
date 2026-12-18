@@ -1,0 +1,1 @@
+{"profiles":{"default":{"name":"default","image":"datashield/rock-base:latest","autoUpdate":false,"host":"rock","port":8085,"packageWhitelist":["dsOmics","dsBase"],"functionBlacklist":[],"options":{"datashield.seed":"342325352"}}}}

@@ -1,0 +1,1 @@
+{"users":{"niekj@example.org":{"email":"niekj@example.org","firstName":"Niek","lastName":"Joosse","institution":"","admin":true,"projects":[]}},"projects":{"linear-regression":{"name":"linear-regression","users":[]},"rnaseq":{"name":"rnaseq","users":[]}},"permissions":[{"email":"niekj@example.org","project":"rnaseq"},{"email":"niekj@example.org","project":"linear-regression"}]}

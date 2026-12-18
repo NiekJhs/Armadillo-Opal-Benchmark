@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/schema#",
+  "type": "array",
+  "items": [
+    {
+      "key": "file",
+      "type": "string",
+      "title": "Data File",
+      "format": "file",
+      "description": "Data in CSV, TSV etc. format supported by readr.",
+      "fileFormats": [
+        ".csv", ".tsv", ".zip", ".gz"
+      ]
+    },
+    {
+      "key": "delim",
+      "title": "Delimiter Character",
+      "default": ",",
+      "maxLength": 2,
+      "type": "string",
+      "description": "Single character used to separate fields within a record. Leave blank to read whitespace-separated columns."
+    },
+    {
+      "key": "quote",
+      "type": "string",
+      "maxLength": 1,
+      "default": "\"",
+      "title": "Quote",
+      "description": "Single character used to quote strings."
+    },
+    {
+      "key": "na",
+      "type": "string",
+      "title": "Missing Values",
+      "description": "A comma separated list of double-quoted strings to be considered as missing. Example: \"NONE\",\"INFINITY\",\"999\""
+    },
+    {
+      "key": "skip",
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "title": "Skip",
+      "description": "Number of lines to skip before reading data."
+    },
+    {
+      "key": "locale",
+      "title": "Locale",
+      "type": "string",
+      "default": "en"
+    },
+    {
+      "key": "id",
+      "title": "Identifier Column Name",
+      "type": "string",
+      "default": "id",
+      "description": "Name of the column containing the IDs"
+    },
+    {
+      "key": "entity_type",
+      "title": "Entity Type",
+      "type": "string",
+      "default": "Participant",
+      "description": "Specify what these data relate to (Participant, Instrument, Area etc.)"
+    }
+  ],
+  "required": [
+    "file"
+  ]
+}

@@ -1,0 +1,87 @@
+# Local Opal + Mongo + Rock for the benchmark. Versions and the admin password are
+# read from .env; run with:
+#   docker compose --env-file ../.env -f opal/docker-compose.yml up -d
+# OPAL_VERSION pins datashield/opal_citest; OPAL_ROCK_VERSION pins Opal's rock
+# engine, the PUBLISHED dsBase-version-pinned datashield/rock-base:<version> (match
+# it to the Armadillo profiles). Permissive disclosure is set per profile.
+services:
+  opal:
+    image: obiba/opal:latest
+    ports:
+      - "8880:8080"
+    environment:
+      - OPAL_ADMINISTRATOR_PASSWORD=password
+      - ROCK_HOSTS=rock:8085
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://lgtm:4318
+      - OTEL_SERVICE_NAME=opal
+      - OTEL_RESOURCE_ATTRIBUTES=deployment.environment=production
+      - OTEL_METRIC_EXPORT_INTERVAL=5000
+    volumes:
+      - ./opal/opal_data:/opal_data
+      - ./opal/opal_srv:/srv
+      
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=foobar
+      
+  rock:
+    image: rock-custom
+    restart: unless-stopped
+    environment:
+      DEBUG: "FALSE"
+    ports:
+     - "6311:8085"
+  
+  armadillo:
+   image: molgenis/molgenis-armadillo:latest
+   platform: linux/amd64
+   environment:
+     LOGGING_CONFIG: 'classpath:logback-file.xml'
+     AUDIT_LOG_PATH: '/app/logs/audit.log'
+     SPRING_SECURITY_USER_PASSWORD: 'admin'
+     SPRING_RSERVER_URL: 'http://localhost:6311'
+     DEBUG: "TRUE"
+   ports:
+     - "8000:8080"
+   volumes:
+     - ./armadillo/logs:/app/logs
+     - ./armadillo/data:/data
+     - /var/run/docker.sock:/var/run/docker.sock
+     - ./config:/config
+   depends_on:
+     keycloak:
+       condition: service_healthy
+     
+  keycloak:
+   image: quay.io/keycloak/keycloak:25.0.6
+   platform: linux/amd64
+   command:
+     - start-dev
+     - "--features=scripts"
+     - "--health-enabled=true"
+     - "--http-management-port=9000"
+     - "--hostname=keycloak"
+     - "--import-realm"
+   environment:
+     KEYCLOAK_ADMIN: admin
+     KEYCLOAK_ADMIN_PASSWORD: admin
+   ports:
+     - "8080:8080"
+     - "9000:9000"   # Management port (health/metrics)
+   volumes:
+     - ./keycloak/realms:/opt/keycloak/data/import
+     - ./keycloak/users:/opt/keycloak/data/h2
+   healthcheck:
+         test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && echo -e 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\n\r\n' >&3 && grep -q '200' <&3"]
+         interval: 5s
+         timeout: 5s
+         retries: 10
+         start_period: 30s
+
+volumes:
+  opal_data:
+    driver: local
+     

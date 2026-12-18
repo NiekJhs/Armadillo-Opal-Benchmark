@@ -1,0 +1,41 @@
+<org.obiba.opal.core.cfg.OpalConfiguration>
+  <version>
+    <major>6</major>
+    <minor>3</minor>
+    <micro>1</micro>
+    <qualifier></qualifier>
+  </version>
+  <secretKey>ca801d2ae5ae597120f2586ad259b2c3</secretKey>
+  <databasePassword>1ff318a1f2e5c8a5dd639c3b96ba76bab720a0531048a84d47de39a81feb63db9e3172b4996bd02bb68d85cd0c30bcb51d468f8b</databasePassword>
+  <fileSystemRoot>file://${OPAL_HOME}/fs</fileSystemRoot>
+  <magmaEngineFactory>
+    <extensions>
+      <org.obiba.magma.js.MagmaJsExtension/>
+      <org.obiba.magma.xstream.MagmaXStreamExtension/>
+      <org.obiba.magma.security.MagmaSecurityExtension>
+        <authorizer class="org.obiba.magma.security.shiro.ShiroAuthorizer"/>
+      </org.obiba.magma.security.MagmaSecurityExtension>
+    </extensions>
+    <factories/>
+    <datasources/>
+  </magmaEngineFactory>
+  <extensions>
+    <org.obiba.opal.datashield.cfg.DatashieldConfiguration>
+      <environments>
+        <org.obiba.opal.datashield.DataShieldEnvironment>
+          <type>ASSIGN</type>
+          <methods/>
+        </org.obiba.opal.datashield.DataShieldEnvironment>
+        <org.obiba.opal.datashield.DataShieldEnvironment>
+          <type>AGGREGATE</type>
+          <methods/>
+        </org.obiba.opal.datashield.DataShieldEnvironment>
+      </environments>
+      <options/>
+    </org.obiba.opal.datashield.cfg.DatashieldConfiguration>
+    <org.obiba.opal.search.IndexManagerConfiguration>
+      <indexConfigurations/>
+      <enabled>true</enabled>
+    </org.obiba.opal.search.IndexManagerConfiguration>
+  </extensions>
+</org.obiba.opal.core.cfg.OpalConfiguration>
